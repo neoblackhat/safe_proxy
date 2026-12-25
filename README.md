@@ -100,7 +100,7 @@ make run-http
 
 Test with `curl`:
 ```bash
-curl -i -X POST http://127.0.0 \
+curl -i -X POST http://127.0.0.1:8000/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "X-Pipeline: default" \
   -d '{
