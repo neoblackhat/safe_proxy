@@ -15,7 +15,6 @@ def linters(ctx):
     )
     result_mypy = ctx.run("mypy .", echo=True, pty=use_pty, warn=True)
     result_ruff = ctx.run("ruff check .", echo=True, pty=use_pty, warn=True)
-
     if not (result_ruff.ok and result_mypy.ok and result_black.ok):
         raise invoke.Exit(message="Check failed!")
 
