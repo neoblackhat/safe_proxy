@@ -1,0 +1,23 @@
+# C11 build artifacts & downloaded C dependencies
+build/
+deps/
+*.o
+*.so
+*.a
+
+# Local ONNX model weights & tokenizers
+models/
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local secrets & environment overrides
+.env
+*.local.ini

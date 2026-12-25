@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "safe-proxy"
+version = "0.1.0"
+description = "High-performance hybrid Safe Proxy Layer (Pure C11 Core + Python Async I/O Adapters)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "uvloop>=0.21.0; sys_platform == 'linux'",
+    "httptools>=0.6.4",
+    "httpx>=0.27.2",
+    "mypy (>=2.5.0,<3.0.0)",
+    "black (>=26.12.0,<27.0.0)",
+    "ruff (>=0.17.8,<0.18.0)",
+    "invoke (>=3.0.3,<4.0.0)",
+    "pytest (>=9.2.0,<10.0.0)",
+    "onnxruntime (>=1.32.0,<2.0.0)",
+    "optimum (>=2.3.1,<3.0.0)",
+]
+
+[project.optional-dependencies]
+export = [
+    "onnx>=1.16.0",
+    "onnxruntime>=1.20.0",
+    "transformers>=4.47.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+safe-proxy-cli = "adapters.cli_pipe:main"
+safe-proxy-mcp = "adapters.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["adapters*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+
+[[tool.mypy.overrides]]
+module = [
+    "optimum.*",
+    "transformers.*",
+]
+ignore_missing_imports = true
+
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
